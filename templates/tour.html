@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% include 'header.html' %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+    <div class="container">
+        <p> Турист {{ user.name }} </p>
+        <p> Путешествие : {{ tour.title }} (с {{ tour.create.strftime('%Y-%m-%d') }} по {{ tour.finish.strftime('%Y-%m-%d') }})</p>
+        <p> Описание : {{ tour.desc }} </p>
+        {% if owner %}
+        <form method="POST">
+            <p>Добавить новую запись</p>
+            <div class="row mb-3">
+                <label for="placeText" class="form-label">Место</label>
+                <input name="place" class="form-control" id="placeText">
+            </div>
+            <div class="row mb-3">
+                <div class="col-2 align-self-center">
+                    <label for="startDate" class="form-label">Дата</label>
+                    <input name="timestamp" id="startDate" type="datetime-local"/>
+                </div>
+                <div class="col-2 align-self-center">
+                    <label for="costNumber" class="form-label">Стоимость</label>
+                    <input name="cost" id="costNumber" type="number"/>
+                </div>
+                <div class="col-8 align-self-end">
+                    <button type="submit">Добавить</button>
+                </div>
+            </div>
+        </form>
+        {% endif %}
+        <ul class="list-group">
+        {% for record in tour_records %}
+        <li class="list-group-item">
+            <div class="row">
+                <div class="col-2">
+                    <p>Дата : {{ record.timestamp.strftime('%Y-%m-%d') }}</p>
+                </div>
+                <div class="col-10">
+                    <p>Место : {{ record.place }}</p>
+                    <p>Стоимость : {{ record.cost }}</p>
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

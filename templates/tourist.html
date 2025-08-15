@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% include 'header.html' %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+    <div class="container">
+        {% if owner %}
+            <form method="POST">
+                <p>Добавить новое путешествие</p>
+                <div class="row mb-3">
+                    <label for="titleText" class="form-label">Название</label>
+                    <input name="title" class="form-control" id="titleText">
+                </div>
+                <div class="row mb-3">
+                    <label for="descTextArea" class="form-label">Описание</label>
+                    <textarea name="desc" class="form-control" id="descTextArea" rows="3"></textarea>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-2 align-self-center">
+                        <label for="startDate" class="form-label">Дата начала</label>
+                        <input name="create" id="startDate" type="datetime-local"/>
+                    </div>
+                    <div class="col-2 align-self-center">
+                        <label for="endDate" class="form-label">Дата конца</label>
+                        <input name="finish" id="endDate" type="datetime-local"/>
+                    </div>
+                    <div class="col-8 align-self-end">
+                        <button type="submit">Добавить</button>
+                    </div>
+                </div>
+            </form>
+        {% endif %}
+        <ul class="list-group">
+        {% for tour in tours %}
+            <a href="{{ url_for('records',id_user=user.id,id_tour=tour.id) }}" class="list-group-item">
+                <li class="list-group-item">
+                <p>{{ tour.title }} (с {{ tour.create.strftime('%Y-%m-%d') }} по {{ tour.finish.strftime('%Y-%m-%d') }})</p>
+                <p>{{ tour.desc }}</p>
+                </li>
+            </a>
+        {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
